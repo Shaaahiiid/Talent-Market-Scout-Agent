@@ -1,0 +1,142 @@
+{
+  "summary": "Software Engineer in Austin: 3 matching ads across 3 named employers. Posted in the last seven days: 3.",
+  "insights": [
+    {
+      "category": "market",
+      "label": "",
+      "finding": "3 relevant, deduplicated ads in this search.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-1",
+        "practice-2",
+        "practice-3"
+      ],
+      "count": 3
+    },
+    {
+      "category": "market",
+      "label": "",
+      "finding": "3 ads dated within seven days of analysis.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-1",
+        "practice-2",
+        "practice-3"
+      ],
+      "count": 3
+    },
+    {
+      "category": "employer",
+      "label": "Example North",
+      "finding": "Example North advertised 1 matching opening.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-1"
+      ],
+      "count": 1
+    },
+    {
+      "category": "employer",
+      "label": "Example West",
+      "finding": "Example West advertised 1 matching opening.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-2"
+      ],
+      "count": 1
+    },
+    {
+      "category": "employer",
+      "label": "Example East",
+      "finding": "Example East advertised 1 matching opening.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-3"
+      ],
+      "count": 1
+    },
+    {
+      "category": "skill",
+      "label": "AWS",
+      "finding": "AWS appears in 3 ads.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-1",
+        "practice-2",
+        "practice-3"
+      ],
+      "count": 3
+    },
+    {
+      "category": "skill",
+      "label": "PostgreSQL",
+      "finding": "PostgreSQL appears in 3 ads.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-1",
+        "practice-2",
+        "practice-3"
+      ],
+      "count": 3
+    },
+    {
+      "category": "skill",
+      "label": "Python",
+      "finding": "Python appears in 3 ads.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-1",
+        "practice-2",
+        "practice-3"
+      ],
+      "count": 3
+    },
+    {
+      "category": "salary",
+      "label": "",
+      "finding": "2/3 matching ads disclose pay (67%).",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-1",
+        "practice-2",
+        "practice-3"
+      ],
+      "count": 3
+    },
+    {
+      "category": "salary",
+      "label": "",
+      "finding": "Median advertised midpoint: USD 131,250/year. Middle 50%: USD 128,625–133,875 per year.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-2",
+        "practice-3"
+      ],
+      "count": 2
+    }
+  ],
+  "suggested_title": "Software Engineer",
+  "salary_band": "USD 128,625–133,875 per year",
+  "skills": [
+    "AWS",
+    "PostgreSQL",
+    "Python"
+  ],
+  "outlook": "Competitive",
+  "outlook_reason": "Provisional default: too little evidence to assess competition reliably.",
+  "notes": [
+    "Offline practice run with fictional ads and scripted model decisions.",
+    "Request: Engineer, Texas",
+    "As of 2026-12-14; 3 unique ads fetched, 3 classified, 3 relevant; 3 search rounds.",
+    "Salary uses unpredicted, two-sided Adzuna annual ranges in local currency; no FX conversion.",
+    "Hiring outlook estimates competition from ads. Candidate supply was not measured.",
+    "Search target of 5 relevant ads was not reached.",
+    "Which discipline? (Practice answer: Software engineering) — Software engineering",
+    "Which city? (Practice answer: Austin) — Austin"
+  ],
+  "sources": {
+    "practice-1": "https://example.invalid/jobs/1",
+    "practice-2": "https://example.invalid/jobs/2",
+    "practice-3": "https://example.invalid/jobs/3"
+  }
+}

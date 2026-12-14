@@ -1,0 +1,134 @@
+{
+  "request": "Data Analyst, Bangalore",
+  "qa": [],
+  "plan": {
+    "titles": [
+      "Data Analyst"
+    ],
+    "days": 30,
+    "target": 5
+  },
+  "searches": [
+    {
+      "title": "Data Analyst",
+      "location": "Bangalore",
+      "days": 30,
+      "page": 1
+    },
+    {
+      "title": "Data Analyst",
+      "location": "Bangalore",
+      "days": 60,
+      "page": 1
+    }
+  ],
+  "postings": {
+    "practice-1": {
+      "id": "practice-1",
+      "title": "Data Analyst",
+      "employer": "Example North",
+      "location": "Bangalore",
+      "created": "2026-12-14T00:00:00Z",
+      "url": "https://example.invalid/jobs/1",
+      "description": "Requires SQL, Python, Postgres.",
+      "salary_min": null,
+      "salary_max": null,
+      "disclosed": false
+    },
+    "practice-2": {
+      "id": "practice-2",
+      "title": "Data Analyst",
+      "employer": "Example West",
+      "location": "Bangalore",
+      "created": "2026-12-14T00:00:00Z",
+      "url": "https://example.invalid/jobs/2",
+      "description": "Requires SQL, Python, Postgres.",
+      "salary_min": 880000.0000000001,
+      "salary_max": 1040000.0,
+      "disclosed": true
+    },
+    "practice-3": {
+      "id": "practice-3",
+      "title": "Data Analyst",
+      "employer": "Example East",
+      "location": "Bangalore",
+      "created": "2026-12-14T00:00:00Z",
+      "url": "https://example.invalid/jobs/3",
+      "description": "Requires SQL, Python, Postgres.",
+      "salary_min": 960000.0,
+      "salary_max": 1120000.0,
+      "disclosed": true
+    },
+    "practice-4": {
+      "id": "practice-4",
+      "title": "Data Analyst",
+      "employer": "Example North",
+      "location": "Bangalore",
+      "created": "2026-12-14T00:00:00Z",
+      "url": "https://example.invalid/jobs/4",
+      "description": "Requires SQL, Python, Postgres, Excel.",
+      "salary_min": null,
+      "salary_max": null,
+      "disclosed": false
+    },
+    "practice-5": {
+      "id": "practice-5",
+      "title": "Data Analyst",
+      "employer": "Example West",
+      "location": "Bangalore",
+      "created": "2026-12-14T00:00:00Z",
+      "url": "https://example.invalid/jobs/5",
+      "description": "Requires SQL, Python, Postgres, Excel.",
+      "salary_min": 1120000.0,
+      "salary_max": 1280000.0,
+      "disclosed": true
+    },
+    "practice-6": {
+      "id": "practice-6",
+      "title": "Data Analyst",
+      "employer": "Example East",
+      "location": "Bangalore",
+      "created": "2026-12-14T00:00:00Z",
+      "url": "https://example.invalid/jobs/6",
+      "description": "Requires SQL, Python, Postgres, Excel.",
+      "salary_min": 1200000.0,
+      "salary_max": 1360000.0,
+      "disclosed": true
+    }
+  },
+  "matches": {
+    "practice-1": [
+      "SQL",
+      "Python",
+      "Postgres"
+    ],
+    "practice-2": [
+      "SQL",
+      "Python",
+      "Postgres"
+    ],
+    "practice-3": [
+      "SQL",
+      "Python",
+      "Postgres"
+    ],
+    "practice-4": [
+      "SQL",
+      "Python",
+      "Postgres",
+      "Excel"
+    ],
+    "practice-5": [
+      "SQL",
+      "Python",
+      "Postgres",
+      "Excel"
+    ],
+    "practice-6": [
+      "SQL",
+      "Python",
+      "Postgres",
+      "Excel"
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talent Market Scout</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:#202a32;margin:42px auto;padding:0 18px;max-width:780px}h1{font-size:1.85rem;margin-bottom:8px}label{display:block;margin:16px 0 4px;font-weight:600}input,select,button{font:inherit;padding:8px 12px;border:1px solid #a5adb4;border-radius:5px}input,select{width:100%;background:white}button{background:#254965;color:white;cursor:pointer;margin:16px 8px 0 0}button:disabled{opacity:.55}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}fieldset{border:0;padding:0}#status{color:#445766}section{border-top:1px solid #ccd4d9;margin-top:24px}
+
+.report h2{margin-bottom:.4rem}.report h3{font-size:1.06rem;margin:1.25rem 0 .45rem}
+.report p{margin:.45rem 0}.report dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:.5rem 0}.report dt{font-weight:600}.report dd{margin:0}
+.report table{width:100%;border-collapse:collapse;margin-bottom:1.2rem}.report th,.report td{text-align:left;padding:.42rem .5rem;border-bottom:1px solid #dde1e4;overflow-wrap:anywhere}.report th{background:#f4f6f7;font-size:.9rem}
+.report details{margin:.65rem 0}.report summary{cursor:pointer;color:#254965}.report ul{padding-left:1.3rem}
+@media(max-width:440px){body{margin:20px auto}.report dl{display:block}.report dd{margin-bottom:.55rem}}
+</style><main><h1>Talent Market Scout</h1><p>Research a role and location using job postings.</p>
+<form id="form"><fieldset id="fields"><label for="mode">Data source</label>
+<select id="mode"><option value="live">Live job search</option><option value="practice">Offline practice · fictional data</option></select>
+<div id="inputs"></div><button id="submit">Run search</button></fieldset></form>
+<p role="status" id="status"></p><div id="output"></div></main>
+<script>
+const el=id=>document.getElementById(id);
+let token=null;
+function reset(){
+ token=null;el('output').replaceChildren();el('status').textContent='';el('submit').textContent='Run search';
+ el('inputs').innerHTML=el('mode').value==='live'?'<label for="request">Hiring request</label><input id="request" maxlength="1500" required placeholder="Data Analyst, Bangalore">':'<label for="request">Practice scenario</label><select id="request"><option>Data Analyst, Bangalore</option><option>Engineer, Texas</option></select>';
+}
+function button(label,fn){let b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b}
+function download(name,data,type){const u=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function node(tag, text) {
+ const element = document.createElement(tag);
+ if (text !== undefined) element.textContent = text;
+ return element;
+}
+function evidenceTable(rows, label) {
+ const table = node('table'), head = table.createTHead().insertRow();
+ for (const title of [label, 'Supporting ads', 'Confidence']) head.append(node('th', title));
+ const body = table.createTBody();
+ for (const item of rows) {
+   const row = body.insertRow();
+   for (const value of [item.label || item.finding, item.count, item.confidence]) row.insertCell().textContent = value;
+ }
+ return table;
+}
+function showBrief(data) {
+ const b = data.brief, area = node('section'), facts = node('dl');
+ area.className = 'report';
+ area.append(node('h2', 'Market brief'), node('p', b.summary), node('h3', 'Hiring recommendation'));
+ for (const [label, value] of [['Suggested title', b.suggested_title], ['Salary band', b.salary_band], ['Hiring outlook', b.outlook + ' — ' + b.outlook_reason]]) {
+   facts.append(node('dt', label), node('dd', value));
+ }
+ area.append(facts);
+ for (const [category, title, label] of [['skill', 'Skills to lead with', 'Skill'], ['employer', 'Top hiring employers', 'Employer']]) {
+   const rows = b.insights.filter(x => x.category === category);
+   area.append(node('h3', title), rows.length ? evidenceTable(rows, label) : node('p', 'No evidence in this sample.'));
+ }
+ const evidence = node('details');
+ evidence.append(node('summary','Posting and salary evidence'), evidenceTable(b.insights.filter(x => !['employer','skill'].includes(x.category)), 'Finding'));
+ const sources = node('details'), notes = node('ul'), links = node('ul');
+ sources.append(node('summary','Run notes and posting sources'));
+ for (const note of b.notes) notes.append(node('li', note));
+ for (const [id, url] of Object.entries(b.sources)) {
+   const item = node('li');
+   if (/^https?:\/\//i.test(url)) {const a = node('a', 'Posting ' + id); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; item.append(a);}
+   else item.textContent = 'Posting ' + id;
+   links.append(item);
+ }
+ sources.append(notes, links);
+ area.append(evidence, sources, button('Download Markdown',()=>download('brief.md',data.markdown,'text/markdown')),
+   button('Download JSON',()=>download('brief.json',JSON.stringify(b,null,2),'application/json')));
+ el('output').append(area);
+}
+el('mode').onchange=reset;reset();
+el('form').onsubmit=async e=>{
+ e.preventDefault();const body=token?{action:'resume',token,answers:[...el('inputs').querySelectorAll('input')].map(i=>i.value)}:{action:'start',mode:el('mode').value,request:el('request').value};
+ el('fields').disabled=true;el('output').replaceChildren();el('status').textContent='Running the scout…';
+ try{
+ const r=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.error||'Search failed.');
+ if(data.questions){token=data.token;el('inputs').replaceChildren();data.questions.forEach((q,i)=>{let l=document.createElement('label'),a=document.createElement('input');l.textContent=q;l.htmlFor=a.id='answer'+i;a.required=true;a.maxLength=1500;el('inputs').append(l,a)});el('submit').textContent='Continue search';el('status').textContent='Answer the questions to resume this search.';el('output').append(button('Start over',reset));}
+ else{reset();showBrief(data);el('status').textContent='Brief ready.';}
+ }catch(err){el('status').textContent=err.message;el('output').append(button('Start over',reset));}finally{el('fields').disabled=false}
+};
+</script></html>

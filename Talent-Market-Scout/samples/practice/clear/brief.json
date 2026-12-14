@@ -1,0 +1,178 @@
+{
+  "summary": "Data Analyst in Bangalore: 6 matching ads across 3 named employers. Posted in the last seven days: 6.",
+  "insights": [
+    {
+      "category": "market",
+      "label": "",
+      "finding": "6 relevant, deduplicated ads in this search.",
+      "confidence": "Medium",
+      "posting_ids": [
+        "practice-1",
+        "practice-2",
+        "practice-3",
+        "practice-4",
+        "practice-5",
+        "practice-6"
+      ],
+      "count": 6
+    },
+    {
+      "category": "market",
+      "label": "",
+      "finding": "6 ads dated within seven days of analysis.",
+      "confidence": "Medium",
+      "posting_ids": [
+        "practice-1",
+        "practice-2",
+        "practice-3",
+        "practice-4",
+        "practice-5",
+        "practice-6"
+      ],
+      "count": 6
+    },
+    {
+      "category": "employer",
+      "label": "Example North",
+      "finding": "Example North advertised 2 matching openings.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-1",
+        "practice-4"
+      ],
+      "count": 2
+    },
+    {
+      "category": "employer",
+      "label": "Example West",
+      "finding": "Example West advertised 2 matching openings.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-2",
+        "practice-5"
+      ],
+      "count": 2
+    },
+    {
+      "category": "employer",
+      "label": "Example East",
+      "finding": "Example East advertised 2 matching openings.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-3",
+        "practice-6"
+      ],
+      "count": 2
+    },
+    {
+      "category": "skill",
+      "label": "PostgreSQL",
+      "finding": "PostgreSQL appears in 6 ads.",
+      "confidence": "Medium",
+      "posting_ids": [
+        "practice-1",
+        "practice-2",
+        "practice-3",
+        "practice-4",
+        "practice-5",
+        "practice-6"
+      ],
+      "count": 6
+    },
+    {
+      "category": "skill",
+      "label": "Python",
+      "finding": "Python appears in 6 ads.",
+      "confidence": "Medium",
+      "posting_ids": [
+        "practice-1",
+        "practice-2",
+        "practice-3",
+        "practice-4",
+        "practice-5",
+        "practice-6"
+      ],
+      "count": 6
+    },
+    {
+      "category": "skill",
+      "label": "SQL",
+      "finding": "SQL appears in 6 ads.",
+      "confidence": "Medium",
+      "posting_ids": [
+        "practice-1",
+        "practice-2",
+        "practice-3",
+        "practice-4",
+        "practice-5",
+        "practice-6"
+      ],
+      "count": 6
+    },
+    {
+      "category": "skill",
+      "label": "Excel",
+      "finding": "Excel appears in 3 ads.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-4",
+        "practice-5",
+        "practice-6"
+      ],
+      "count": 3
+    },
+    {
+      "category": "salary",
+      "label": "",
+      "finding": "4/6 matching ads disclose pay (67%).",
+      "confidence": "Medium",
+      "posting_ids": [
+        "practice-1",
+        "practice-2",
+        "practice-3",
+        "practice-4",
+        "practice-5",
+        "practice-6"
+      ],
+      "count": 6
+    },
+    {
+      "category": "salary",
+      "label": "",
+      "finding": "Median advertised midpoint: INR 1,120,000/year. Middle 50%: INR 1,020,000–1,220,000 per year.",
+      "confidence": "Low",
+      "posting_ids": [
+        "practice-2",
+        "practice-3",
+        "practice-5",
+        "practice-6"
+      ],
+      "count": 4
+    }
+  ],
+  "suggested_title": "Data Analyst",
+  "salary_band": "INR 1,020,000–1,220,000 per year",
+  "skills": [
+    "PostgreSQL",
+    "Python",
+    "SQL",
+    "Excel"
+  ],
+  "outlook": "Competitive",
+  "outlook_reason": "The sample does not establish unusually high or low competing demand.",
+  "notes": [
+    "Offline practice run with fictional ads and scripted model decisions.",
+    "Request: Data Analyst, Bangalore",
+    "As of 2026-12-14; 6 unique ads fetched, 6 classified, 6 relevant; 2 search rounds.",
+    "Salary uses unpredicted, two-sided Adzuna annual ranges in local currency; no FX conversion.",
+    "Hiring outlook estimates competition from ads. Candidate supply was not measured."
+  ],
+  "sources": {
+    "practice-1": "https://example.invalid/jobs/1",
+    "practice-2": "https://example.invalid/jobs/2",
+    "practice-3": "https://example.invalid/jobs/3",
+    "practice-4": "https://example.invalid/jobs/4",
+    "practice-5": "https://example.invalid/jobs/5",
+    "practice-6": "https://example.invalid/jobs/6"
+  }
+}

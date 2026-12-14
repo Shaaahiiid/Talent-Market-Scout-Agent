@@ -1,0 +1,91 @@
+{
+  "request": "Engineer, Texas",
+  "qa": [
+    {
+      "Which discipline? (Practice answer: Software engineering)": "Software engineering",
+      "Which city? (Practice answer: Austin)": "Austin"
+    }
+  ],
+  "plan": {
+    "titles": [
+      "Software Engineer"
+    ],
+    "days": 30,
+    "target": 5
+  },
+  "searches": [
+    {
+      "title": "Software Engineer",
+      "location": "Austin",
+      "days": 30,
+      "page": 1
+    },
+    {
+      "title": "Software Engineer",
+      "location": "Austin",
+      "days": 60,
+      "page": 1
+    },
+    {
+      "title": "Software Engineer",
+      "location": "Austin",
+      "days": 90,
+      "page": 1
+    }
+  ],
+  "postings": {
+    "practice-1": {
+      "id": "practice-1",
+      "title": "Software Engineer",
+      "employer": "Example North",
+      "location": "Austin",
+      "created": "2026-12-14T00:00:00Z",
+      "url": "https://example.invalid/jobs/1",
+      "description": "Requires Python, AWS, PostgreSQL.",
+      "salary_min": null,
+      "salary_max": null,
+      "disclosed": false
+    },
+    "practice-2": {
+      "id": "practice-2",
+      "title": "Software Engineer",
+      "employer": "Example West",
+      "location": "Austin",
+      "created": "2026-12-14T00:00:00Z",
+      "url": "https://example.invalid/jobs/2",
+      "description": "Requires Python, AWS, PostgreSQL.",
+      "salary_min": 115500.00000000001,
+      "salary_max": 136500.0,
+      "disclosed": true
+    },
+    "practice-3": {
+      "id": "practice-3",
+      "title": "Software Engineer",
+      "employer": "Example East",
+      "location": "Austin",
+      "created": "2026-12-14T00:00:00Z",
+      "url": "https://example.invalid/jobs/3",
+      "description": "Requires Python, AWS, PostgreSQL.",
+      "salary_min": 126000.0,
+      "salary_max": 147000.0,
+      "disclosed": true
+    }
+  },
+  "matches": {
+    "practice-1": [
+      "Python",
+      "AWS",
+      "PostgreSQL"
+    ],
+    "practice-2": [
+      "Python",
+      "AWS",
+      "PostgreSQL"
+    ],
+    "practice-3": [
+      "Python",
+      "AWS",
+      "PostgreSQL"
+    ]
+  }
+}
